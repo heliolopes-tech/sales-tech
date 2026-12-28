@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Tech – Reglas de Sandler en video</title>
+<style>
+:root{--ink:#10203A;--paper:#F7F5F0;--card:#ECE8DD;--amber:#F5B301;--amberd:#8A5F00;--soft:#4A5568;--ok:#1F7A4D}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Inter,system-ui,Arial,sans-serif}
+a{color:inherit}
+.hero{background:var(--ink);color:var(--paper);padding:20px 24px 56px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#F5B30140,transparent 70%)}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+.back{display:inline-block;font-size:15px;color:#C5CEDC;text-decoration:none;padding:8px 0}
+.back:hover{color:var(--amber)}
+.hrow{display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+.eye{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:0 0 12px;letter-spacing:-.02em}
+.sub{margin:0;color:#C5CEDC;font-size:19px;max-width:520px}
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:#ffffff22}.ring .fg{stroke:var(--amber);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.rn{font-size:30px;font-weight:700;line-height:1}.rl{font-size:14px;color:#C5CEDC}
+.cta{margin-top:26px;display:inline-flex;gap:10px;align-items:center;background:var(--amber);color:var(--ink);border:0;font:600 18px Inter,sans-serif;padding:14px 26px;border-radius:999px;cursor:pointer;min-height:48px}
+.cta:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.cta:focus-visible,.card:focus-visible{outline-color:var(--ink)}
+main{max-width:1040px;margin:-28px auto 56px;padding:0 24px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:280px;border:2px solid transparent;box-shadow:0 1px 0 #D8D2C2,0 10px 24px -14px #10203A55;position:relative;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.num{font:700 64px/0.9 "Space Grotesk",Inter,sans-serif;color:#E4DEC9;letter-spacing:-.04em}
+.card h2{font-size:21px;line-height:1.2;margin:0}.card .sum{flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
+.play{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);background:var(--amber);padding:7px 14px;border-radius:999px;font-size:15px}
+.card.done{background:#F1F6F2}.card.done .num{color:#CFE3D6}
+.card.done .play{background:#fff;border:2px solid var(--ok);color:var(--ok);padding:5px 12px}
+.bar{height:5px;background:#E4DEC9;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);width:0}
+.card.done .bar i{background:var(--ok);width:100%!important}
+.sum{font-size:15px;line-height:1.45;color:var(--soft);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dsum{padding:0 22px 6px;font-size:16px;color:#E6EBF3;margin:0}.dact{margin:10px 22px 4px;padding:12px 14px;border-radius:12px;background:#ffffff14;font-size:15px;color:#E6EBF3}.dact b{color:var(--amber)}
+.more{margin-top:40px}.more h2{font-size:24px;margin:0 0 14px}.mcard{display:flex;gap:18px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border-radius:20px;padding:18px 22px;border:2px solid transparent;box-shadow:0 1px 0 #D8D2C2,0 10px 24px -14px #10203A55}.mcard:hover{border-color:var(--ink)}.mcard .num{font-size:44px}.mcard span:nth-child(2){flex:1;font-size:18px}.mcard small{color:var(--soft);font-size:15px}
+.note{margin:28px 0 0;font-size:14px;color:var(--soft)}
+dialog{border:0;padding:0;border-radius:22px;width:min(920px,96vw);background:var(--ink);color:var(--paper);overflow:hidden}
+dialog::backdrop{background:#0a1424e6}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 12px}
+.dh h3{margin:0;font-size:22px;line-height:1.2}.dh .eye{margin-bottom:4px}
+.x{all:unset;cursor:pointer;font-size:30px;line-height:1;padding:4px 12px;border-radius:10px;color:#C5CEDC}.x:hover{color:var(--amber)}
+video{display:block;width:100%;max-height:52vh;background:#000;margin-top:12px}
+.df{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 22px 18px}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 18px;border-radius:999px;border:2px solid #ffffff44;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--amber);color:var(--amber)}.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.p{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.parts{display:flex;gap:8px}.parts .btn[aria-pressed=true]{background:#ffffff1f;border-color:var(--amber)}
+.toast{color:var(--amber);font-weight:600;font-size:15px;min-height:22px;padding:0 22px}
+@media (max-width:560px){.hero{padding-bottom:48px}.num{font-size:52px}.card{min-height:250px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<a class="back" href="/sales-tech/">← Central Sales Tech</a>
+<div class="hrow"><div><p class="eye">Módulo 1 · Reglas de Sandler</p><h1>Las reglas, en video</h1>
+<p class="sub">Videos cortos, uno por regla. Míralos en orden o elige el que necesites antes de tu próxima reunión.</p>
+<button class="cta" id="go" type="button">▶ <span id="gol">Empezar</span></button></div>
+<div class="ring" role="img" aria-label="Progreso"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" id="fg" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+<div><div class="rn" id="rn">0 / 0</div><div class="rl">reglas vistas</div></div></div></div>
+</div></header>
+<main><div class="grid" id="grid"></div>
+<section class="more" aria-labelledby="mv"><h2 id="mv">Más videos</h2><a class="mcard" href="https://www.youtube.com/watch?v=h2RvxDmtDqM" target="_blank" rel="noopener noreferrer"><span class="num">02</span><span><b>Módulo 2 · Ingresos Predecibles</b><br><small>Video sobre Ingresos Predecibles, para ver junto con este módulo (se abre en YouTube, en otra pestaña).</small></span><span class="play">▶ Ver</span></a></section>
+<p class="note">Los resúmenes salen de los propios videos y se redactaron a partir de una transcripción automática. Tu progreso se guarda en este navegador. Si cambias de celular o de computadora, empieza de cero en ese equipo.</p></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><p class="eye" id="de"></p><h3 id="dt"></h3></div><button class="x" id="cl" aria-label="Cerrar">×</button></div>
+<p class="dsum" id="ds"></p><div class="dact"><b>En la práctica:</b> <span id="da"></span></div>
+<video id="v" controls playsinline preload="metadata"></video><div class="toast" id="ts" role="status"></div>
+<div class="df"><div class="parts" id="pt"></div><div style="display:flex;gap:10px"><button class="btn" id="pv" type="button">← Anterior</button><button class="btn p" id="nx" type="button">Siguiente →</button></div></div></dialog>
+<script>
+const R=[{"n": 1, "t": "Para triunfar tienes que aprender a fracasar", "p": [{"f": "regla-01-1.mp4", "s": 182}], "r": "Fracasar no te hace un fracasado. Separa tu identidad de tu rol: el fallo es del intento, no de tu valor como persona.", "a": "Después de una venta perdida, pregúntate: ¿qué aprendí? y anota qué vas a cambiar."}, {"n": 2, "t": "No tires tus dulces en la antesala", "p": [{"f": "regla-02-1.mp4", "s": 194}], "r": "Tus «dulces» son tu conocimiento, folletos, precios y testimonios. No los tires al inicio: primero entiende la situación del prospecto.", "a": "Haz preguntas y aplica la regla 70-30: el prospecto habla el 70 % del tiempo y tú el 30 %."}, {"n": 3, "t": "Sin suposiciones mutuas", "p": [{"f": "regla-03-1.mp4", "s": 84}], "r": "Los «oídos felices» te hacen creer que ya vendiste cuando oyes frases como «el dinero no es problema». Esas frases, solas, no significan nada.", "a": "Pide que aclaren sus intenciones y expectativas antes de avanzar en el proceso."}, {"n": 4, "t": "No tomar una decisión es una decisión", "p": [{"f": "regla-04-1.mp4", "s": 125}], "r": "«Necesito tiempo para pensarlo» suele ser un «no» disfrazado. No decidir ya es una decisión.", "a": "Pide la respuesta de frente: «Para mí es un no, y está bien que me lo diga»."}, {"n": 5, "t": "Nunca contestes una pregunta que no te han hecho", "p": [{"f": "regla-05-1.mp4", "s": 114}], "r": "Cuando la venta está casi cerrada, ofrecer algo que nadie preguntó genera dudas y puede matarla.", "a": "Responde solo lo que te preguntan. Guarda el entusiasmo por tu producto."}, {"n": 7, "t": "No tiene que gustarte la prospección, solo hazla", "p": [{"f": "regla-07-1.mp4", "s": 152}], "r": "A nadie le gusta prospectar, pero hay que hacerlo: sin prospección tarde o temprano caen los ingresos.", "a": "Trata cada llamada como un filtro para separar a los posibles de los prospectos reales, sin abandonar por las distracciones."}, {"n": 8, "t": "Al prospectar, busca la cita", "p": [{"f": "regla-08-1.mp4", "s": 77}], "r": "Al prospectar no vendas: busca la cita. Así quitas presión al cliente y a ti, y evitas sus defensas contra el vendedor.", "a": "En el primer contacto, el objetivo es agendar una conversación, no explicar características."}, {"n": 10, "t": "Desarrolla una conciencia de prospección", "p": [{"f": "regla-10-2.mp4", "s": 172}, {"f": "regla-10-3.mp4", "s": 130}], "r": "Un posible es alguien a quien podrías vender, sin conexión todavía. Un prospecto ya mostró interés. Prospectar es filtrar entre muchos posibles.", "a": "Aplica la regla del metro de distancia: cualquier persona a menos de un metro es una oportunidad. Inicia la conversación."}, {"n": 12, "t": "Contesta cada pregunta con otra pregunta", "p": [{"f": "regla-12-1.mp4", "s": 230}], "r": "Muchas preguntas son una cortina de humo que esconde la pregunta real. Si respondes de inmediato, no la descubres.", "a": "Antes de contestar, pregunta: «¿Qué quiere decir exactamente con...?» y entiende la intención."}, {"n": 13, "t": "No leas la mente", "p": [{"f": "regla-13-1.mp4", "s": 65}], "r": "No supongas lo que piensa el prospecto. Una frase como «tienes una gran oportunidad» no dice qué hay en su mente.", "a": "Pregunta: «Cuando dice gran oportunidad, ¿a qué se refiere?»."}, {"n": 18, "t": "No pintes gaviotas en el dibujo de tu prospecto", "p": [{"f": "regla-18-1.mp4", "s": 128}], "r": "No «pintes gaviotas» en el dibujo de tu prospecto: si le impones cambios a lo que ya imaginó, generas desconfianza y rechazo.", "a": "Si algo necesita ajuste, hazle preguntas para que lo descubra por sí mismo."}, {"n": 19, "t": "Nunca ayudes al prospecto a terminar la entrevista", "p": [{"f": "regla-19-1.mp4", "s": 94}], "r": "Si el prospecto se muestra frío o escéptico, no acabes la reunión por él. El problema puede no tener que ver contigo.", "a": "Pregunta qué pasa y pon el tema sobre la mesa: «Pareces escéptico; ¿algo de lo que dije te hizo sentir así?»."}, {"n": 21, "t": "Vende hoy, educa mañana", "p": [{"f": "regla-21-1.mp4", "s": 158}], "r": "Véndele lo que necesita ahora, que es su prioridad, y educa sobre el resto mañana. Listar beneficios que no le importan lo aleja.", "a": "Pregunta qué lo motivó a contactarte y qué espera de ti, antes de hablar de funciones."}, {"n": 22, "t": "Haz una presentación solo para cerrar la venta", "p": [{"f": "regla-22-1.mp4", "s": 84}], "r": "Presenta tu propuesta solo para cerrar, cuando el prospecto ya esté calificado.", "a": "Antes de presentar, confirma su necesidad, cuánto tiempo y dinero está dispuesto a invertir y cómo decide. Deja claro que esperas una decisión al final."}];
+const KEY="salestech.videos.v1",$=id=>document.getElementById(id);
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
+const isDone=r=>r.p.every(p=>seen[p.f]);
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const dur=r=>mmss(r.p.reduce((a,p)=>a+p.s,0));
+let cur=0,part=0;
+function paint(){
+ const g=$("grid");g.textContent="";let n=0;
+ R.forEach((r,i)=>{const d=isDone(r);if(d)n++;
+  const b=document.createElement("button");b.className="card"+(d?" done":"");b.type="button";
+  b.setAttribute("aria-label","Regla "+r.n+": "+r.t+(d?" (vista)":""));
+  const pct=r.p.length?Math.round(100*r.p.filter(p=>seen[p.f]).length/r.p.length):0;
+  b.innerHTML='<span class="num">'+String(r.n).padStart(2,"0")+'</span><h2></h2><p class="sum"></p><div class="bar"><i style="width:'+pct+'%"></i></div><div class="meta"><span>'+dur(r)+' min'+(r.p.length>1?' · '+r.p.length+' partes':'')+'</span><span class="play">'+(d?"✓ Vista":"▶ Ver")+'</span></div>';
+  b.querySelector("h2").textContent=r.t;b.querySelector(".sum").textContent=r.r;b.onclick=()=>open(i,0);g.appendChild(b)});
+ $("rn").textContent=n+" / "+R.length;$("fg").style.strokeDashoffset=276.5*(1-n/R.length);
+ const nx=R.findIndex(r=>!isDone(r));$("gol").textContent=n===0?"Empezar":nx<0?"Volver a verlos":"Continuar con la regla "+R[nx].n;
+}
+function open(i,p){cur=i;part=p;const r=R[i];$("de").textContent="Regla "+r.n+" de Sandler";$("dt").textContent=r.t;$("ds").textContent=r.r;$("da").textContent=r.a;
+ const pt=$("pt");pt.textContent="";
+ if(r.p.length>1)r.p.forEach((x,k)=>{const b=document.createElement("button");b.className="btn";b.type="button";b.textContent="Parte "+(k+1);b.setAttribute("aria-pressed",k===p);b.onclick=()=>open(i,k);pt.appendChild(b)});
+ const v=$("v");v.src="/sales-tech/videos/"+r.p[p].f;$("ts").textContent="";
+ $("pv").disabled=i===0;$("nx").disabled=i===R.length-1;
+ if(!$("dlg").open)$("dlg").showModal();v.play().catch(()=>{})}
+$("v").addEventListener("ended",()=>{const r=R[cur];seen[r.p[part].f]=1;save();paint();
+ if(part<r.p.length-1){open(cur,part+1);return}
+ $("ts").textContent=isDone(r)?"✓ Regla "+r.n+" completada":"";});
+$("nx").onclick=()=>open(cur+1,0);$("pv").onclick=()=>open(cur-1,0);
+$("cl").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>{$("v").pause();$("v").removeAttribute("src");$("v").load()});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+document.addEventListener("keydown",e=>{if(!$("dlg").open||e.target.tagName==="VIDEO")return;if(e.key==="ArrowRight"&&!$("nx").disabled)$("nx").click();if(e.key==="ArrowLeft"&&!$("pv").disabled)$("pv").click()});
+$("go").onclick=()=>{const nx=R.findIndex(r=>!isDone(r));open(nx<0?0:nx,0)};
+paint();
+</script></body></html>
