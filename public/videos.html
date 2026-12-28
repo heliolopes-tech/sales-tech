@@ -93,7 +93,7 @@ function paint(){
 function open(i,p){cur=i;part=p;const r=R[i];$("de").textContent="Regla "+r.n+" de Sandler";$("dt").textContent=r.t;$("ds").textContent=r.r;$("da").textContent=r.a;
  const pt=$("pt");pt.textContent="";
  if(r.p.length>1)r.p.forEach((x,k)=>{const b=document.createElement("button");b.className="btn";b.type="button";b.textContent="Parte "+(k+1);b.setAttribute("aria-pressed",k===p);b.onclick=()=>open(i,k);pt.appendChild(b)});
- const v=$("v");v.src="/sales-tech/videos/"+r.p[p].f;$("ts").textContent="";
+ const v=$("v");v.src="/videos/"+r.p[p].f;$("ts").textContent="";
  $("pv").disabled=i===0;$("nx").disabled=i===R.length-1;
  if(!$("dlg").open)$("dlg").showModal();v.play().catch(()=>{})}
 $("v").addEventListener("ended",()=>{const r=R[cur];seen[r.p[part].f]=1;save();paint();
