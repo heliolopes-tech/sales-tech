@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Tech – Panel del gestor</title>
+<style>body{margin:0;background:#F7F5F0;color:#10203A;font-family:Inter,Arial,sans-serif}main{max-width:960px;margin:0 auto;padding:32px 24px}
+h1{font-size:34px;margin:0 0 8px}p{color:#4A5568}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #E5E0D2}th{background:#10203A;color:#F7F5F0;font-size:14px}td.n{font-variant-numeric:tabular-nums}.v{color:#9AA3B2}</style></head><body><main>
+<h1>Panel del gestor</h1><p>Mejor resultado de cada vendedor por módulo (aciertos / preguntas).</p>
+<p id="msg" role="status">Cargando…</p><table id="t" hidden><thead><tr><th>Vendedor</th><th>M1 Sandler</th><th>M2 Ingresos Predecibles</th><th>M3 SPIN</th><th>M4 Meta</th></tr></thead><tbody></tbody></table></main>
+<script>
+fetch("/api/sales-tech/notas").then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+ const tb=document.querySelector("tbody");
+ d.pessoas.sort((a,b)=>a.email.localeCompare(b.email)).forEach(p=>{const tr=document.createElement("tr");
+  const c=document.createElement("td");c.textContent=p.email;tr.appendChild(c);
+  for(let m=1;m<=4;m++){const x=p["m"+m],td=document.createElement("td");td.className="n";
+   if(x){td.textContent=x.melhor+" / "+x.de+" ("+x.tentativas+" int.)"}else{td.textContent="—";td.className="n v"}tr.appendChild(td)}
+  tb.appendChild(tr)});
+ document.getElementById("msg").textContent=d.pessoas.length?d.pessoas.length+" vendedores con resultados.":"Todavía no hay resultados.";
+ document.getElementById("t").hidden=!d.pessoas.length;
+}).catch(e=>{document.getElementById("msg").textContent=e===403?"Acceso restringido al gestor.":e===503?"El registro todavía no está activado.":"No se pudo cargar."});
+</script></body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Tech – Quiz de fijación</title>
+<meta name="claude:search" content="Quiz de fijación con cuatro módulos de entrenamiento de ventas: meta de enero, reglas de Sandler, Ingresos Predecibles y SPIN Selling. Preguntas de opción múltiple con corrección al instante, explicación de cada respuesta y puntuación por módulo. Visual claro con pestañas por módulo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F5F0;color:#10203A;font-family:'Inter',Arial,sans-serif;line-height:1.45}
+header{background:#10203A;color:#F7F5F0;padding:40px 24px 32px}
+.wrap{max-width:820px;margin:0 auto}
+.eye{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#F5B301}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:38px;line-height:1.1;margin:0 0 8px}
+header p{margin:0;color:#C5CEDC;font-size:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:20px 24px 0;max-width:872px;margin:0 auto}
+nav button{font:inherit;font-weight:600;font-size:16px;padding:10px 16px;border-radius:999px;border:2px solid #10203A;background:transparent;color:#10203A;cursor:pointer}
+nav button[aria-selected=true]{background:#10203A;color:#F7F5F0}
+nav small{font-weight:400;margin-left:6px}
+main{max-width:872px;margin:0 auto;padding:16px 24px 64px}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;margin:16px 0 4px}
+.sub{margin:0 0 20px;color:#4A5568}
+.q{background:#ECE8DD;border-radius:16px;padding:24px;margin:0 0 16px}
+.q h3{font-size:19px;margin:0 0 14px;line-height:1.35}
+.q h3 span{color:#8A5F00;margin-right:8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;padding:12px 14px;margin:0 0 8px;border-radius:10px;border:2px solid #C9C2B0;background:#fff;color:#10203A;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#10203A}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#10203A;background:#10203A;color:#F7F5F0}
+.opt.bad{border-style:dashed;border-color:#8A1C1C;background:#fff;color:#10203A}
+.tag{font-weight:600;margin-left:8px}
+.exp{margin:12px 0 0;padding:12px 14px;background:#F7F5F0;border-radius:10px;font-size:16px;color:#4A5568}
+.res{background:#F5B301;border-radius:16px;padding:24px;margin:24px 0 0}
+.res h3{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;margin:0 0 6px}
+.res p{margin:0 0 14px}
+.res button{font:inherit;font-weight:600;font-size:16px;padding:10px 18px;border-radius:10px;border:2px solid #10203A;background:#10203A;color:#F7F5F0;cursor:pointer}
+.tot{margin:28px 0 0;font-size:16px;color:#4A5568}
+</style></head><body>
+<header><div class="wrap"><p class="eye">Datapar · Equipo Comercial</p><h1>Sales Tech: quiz de fijación</h1><p>Cuatro módulos, preguntas de opción múltiple y corrección al instante.</p></div></header>
+<nav id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="main"></main>
+<script>
+const MODS=[
+{id:"modulo-1",t:"1 · Sandler",sub:"Calificar con honestidad, sin presionar.",qs:[
+{q:"¿Cuál es el orden de las etapas del Submarino Sandler?",o:["Dolor, vínculo, presupuesto, contrato inicial, decisión, cumplimiento, postventa","Vínculo, contrato inicial, dolor, presupuesto, decisión, cumplimiento, postventa","Contrato inicial, vínculo, decisión, dolor, presupuesto, postventa, cumplimiento","Vínculo, dolor, cumplimiento, presupuesto, decisión, contrato inicial, postventa"],a:1,e:"Cada etapa libera la siguiente. Saltarse el dolor para presentar la solución es el error más común."},
+{q:"¿Qué se acuerda en el contrato inicial antes de la reunión?",o:["Precio y descuento","Solo el horario","Quién paga el café","Objetivo, tiempo, roles y resultado"],a:3,e:"Objetivo, tiempo, roles y resultado (sí, no o próximo paso agendado)."},
+{q:"¿Hasta dónde llega el embudo del dolor?",o:["Hasta que el cliente dice el problema","Hasta que el cliente pide descuento","Hasta el impacto en tiempo, dinero y personas, y el impacto personal","Hasta la segunda reunión"],a:2,e:"Se cava desde el dolor declarado hasta el impacto, incluido lo que cambia para la persona si nada se resuelve."},
+{q:"Regla 1: cuando pierdes una venta, ¿qué es lo que fracasó?",o:["El intento: tu plan, estrategia o técnica","Tú como persona","Tu valor como vendedor","El cliente"],a:0,e:"Separa identidad y rol. El fracaso es de la actividad, no de tu valor. La pregunta clave: ¿qué aprendí de todo esto?"},
+{q:"Regla 2: ¿cuándo abres tu «bolsa de dulces» (tu conocimiento, folletos, precios y testimonios)?",o:["En la primera llamada","Cada vez que el cliente cuenta un problema","Apenas el cliente pide el precio","Cuando ya entendiste la situación del prospecto y llegas a la presentación o propuesta formal"],a:3,e:"En la etapa inicial deja los dulces en la bolsa y haz preguntas. Regla 70-30: el prospecto habla el 70 % del tiempo."},
+{q:"Regla 3: el prospecto dice «el dinero no es problema». ¿Qué haces?",o:["Das la venta por cerrada","Le pides que aclare qué quiere decir y cuáles son sus expectativas","Subes el precio","Envías la propuesta de inmediato"],a:1,e:"Son «oídos felices»: frases que suenan positivas pero no significan nada hasta que se aclaran."},
+{q:"Regla 4: el prospecto dice «Necesito tiempo para pensarlo». ¿Cómo lo interpreta Sandler?",o:["Como un sí seguro","Como una señal para bajar el precio","Como un «no» disfrazado: conviene pedir la respuesta de frente","Como un pedido de más folletos"],a:2,e:"Nueve de cada diez veces es un «no». No tomar una decisión ya es una decisión."},
+{q:"Regla 12: el prospecto pregunta «¿Cuánta experiencia tienen en nuestra industria?». ¿Qué conviene hacer?",o:["Responder con otra pregunta para descubrir qué preocupación hay detrás","Contar todos los casos de éxito","Cambiar de tema","Enviar una presentación por correo"],a:0,e:"La pregunta suele ser una cortina de humo. Si respondes de inmediato, pierdes la oportunidad de entender la pregunta real."},
+{q:"Regla 18: ¿qué significa «No pintes gaviotas en el dibujo de tu prospecto»?",o:["No usar imágenes en la presentación","No imponer cambios a lo que el prospecto ya imaginó: con preguntas, ayúdalo a descubrirlos","No hablar de la competencia","No cambiar la propuesta"],a:1,e:"Imponer cambios genera desconfianza y rechazo. Si el dibujo necesita ajustes, usa preguntas."},
+{q:"Regla 22: ¿cuándo haces la presentación?",o:["Apenas tienes un contacto","Cuando pide la propuesta por correo","Al final de la primera llamada","Cuando el prospecto está calificado: necesidad, tiempo y dinero dispuestos, y proceso de decisión"],a:3,e:"Presenta solo para cerrar la venta, y deja claro que esperas una decisión al final."}]},
+{id:"modulo-2",t:"2 · Ingresos Predecibles",sub:"Proceso repetible para generar oportunidades.",qs:[
+{q:"¿Qué son las Semillas (Seeds)?",o:["Campañas de marketing de gran volumen","Referidos y clientes actuales: pocas oportunidades, de alta calidad","Prospección activa en cuentas objetivo","Eventos y ferias"],a:1,e:"Las semillas vienen de referidos y clientes actuales."},
+{q:"¿Qué son las Redes (Nets)?",o:["Marketing e inbound: volumen y alcance","Referidos de clientes","Llamadas a cuentas elegidas","Renovación de contratos"],a:0,e:"Las redes son el marketing y el inbound, que traen volumen."},
+{q:"¿Qué son los Blancos (Spears)?",o:["Marketing de contenido","Postventa","Prospección activa en cuentas objetivo elegidas","Entrenamiento interno"],a:2,e:"Los blancos son los leads que el equipo outbound va a «cazar»: prospección activa en cuentas objetivo elegidas."},
+{q:"¿Cuál es el objetivo de la primera llamada de prospección activa?",o:["Cerrar la venta","Enviar el catálogo","Negociar un descuento","Agendar la reunión o llegar al contacto correcto"],a:3,e:"El primer acercamiento busca la conversación, no la venta."},
+{q:"¿Por qué especializar los roles (prospección, consultores, éxito del cliente)?",o:["Para tener más cargos","Para que cada persona se enfoque en una tarea y la operación sea repetible","Para reducir el equipo","Para evitar metas"],a:1,e:"La especialización da foco y vuelve predecible el proceso. Cada etapa tiene dueño, número y rutina."},
+{q:"Según el libro, ¿cómo empieza el proceso de Cold Calling 2.0?",o:["Con e-mails simples y cortos; el teléfono es el seguimiento de quien respondió","Con llamadas en frío a toda la lista","Con visitas sin cita previa","Con publicidad pagada"],a:0,e:"Cold Calling 2.0 es prospectar cuentas nuevas sin hacer cold calls: el e-mail va primero."},
+{q:"¿Cuál es la función del SDR según el libro?",o:["Cerrar contratos","Gestionar renovaciones","Prospectar, calificar oportunidades y pasarlas al Ejecutivo de Cuentas","Atender el soporte técnico"],a:2,e:"El SDR no cierra: crea y califica oportunidades y las entrega al Ejecutivo de Cuentas."}]},
+{id:"modulo-3",t:"3 · SPIN Selling",sub:"Preguntas que hacen que el cliente vea el valor.",qs:[
+{q:"¿Qué significa la «N» de SPIN?",o:["Negociación","Necesidad de solución (Need-payoff)","Novedad","Nombre del cliente"],a:1,e:"S de Situación, P de Problema, I de Implicación y N de Necesidad de solución."},
+{q:"¿Qué tipo de pregunta hace que el problema parezca lo bastante grande como para justificar el cambio?",o:["Situación","Problema","Implicación","Todas por igual"],a:2,e:"La Implicación explora las consecuencias. En ventas complejas, ahí es donde la venta gana valor."},
+{q:"«¿Cuánto dinero podrían perder si se quedan sin sistema por horas, días o meses?» Es una pregunta de…",o:["Implicación","Situación","Problema","Necesidad"],a:0,e:"Explora la consecuencia de no resolver el problema. Es de la propia Ficha SPIN de Datapar."},
+{q:"«¿El pesaje en la balanza es manual? ¿Hubo errores o retrasos en el registro?» Es una pregunta de…",o:["Situación","Implicación","Necesidad","Problema"],a:3,e:"Busca un problema o dificultad específica del cliente."},
+{q:"¿Cómo usar las preguntas de Situación?",o:["Todas las que se pueda, para conocer al cliente","Pocas: investiga antes y pregunta solo lo que no encuentras","Nunca","Solo al final de la reunión"],a:1,e:"Muchas preguntas de Situación cansan al cliente. Investiga antes."},
+{q:"¿Cuándo presentar la solución (Datapar ERP)?",o:["Al comienzo, para captar la atención","Antes de cualquier pregunta","Después de que el cliente diga, con sus propias palabras, el beneficio de resolver","Solo por correo"],a:2,e:"Solo después de que el dolor tenga un costo claro y el cliente vea el beneficio."},
+{q:"¿Qué es una necesidad explícita?",o:["Una declaración del cliente de un deseo concreto, como «Necesitamos un sistema más rápido»","Un problema que el vendedor sospecha","Una objeción de precio","Una pregunta de Situación"],a:0,e:"La necesidad implícita es un problema o insatisfacción; la explícita es un deseo concreto. SPIN ayuda a convertir la primera en la segunda."},
+{q:"En ventas grandes, ¿qué tipo de afirmación sobre el producto se relaciona con el éxito?",o:["Las Características","Las Ventajas","Ninguna de ellas","Los Beneficios, que responden a una necesidad explícita del cliente"],a:3,e:"Según Rackham, las Ventajas funcionan en ventas pequeñas; en las grandes cuentan los Beneficios."}]},
+{id:"modulo-4",t:"4 · Meta de enero",sub:"De la meta a la agenda de la semana.",qs:[
+{q:"¿Cuál es el orden de la cuenta que lleva de la meta a las reuniones de la semana?",o:["Meta × ticket promedio, luego × tasa de conversión","Meta ÷ ticket promedio = cierres; ÷ tasa de conversión = propuestas; ÷ tasa de reunión a propuesta = reuniones","Reuniones ÷ propuestas ÷ cierres = meta","Meta ÷ número de vendedores = reuniones"],a:1,e:"La cuenta va de atrás hacia adelante: de la meta de ingresos al número de reuniones que tienen que ocurrir."},
+{q:"¿Por qué cada vendedor calcula sus propias reuniones de la semana?",o:["Para que el gerente tenga un reporte más largo","Para convertir la meta en una actividad que él controla","Para comparar a los vendedores entre sí","Para reducir la meta del mes"],a:1,e:"La meta del mes es demasiado grande para actuar sobre ella. El número de reuniones de la semana sí lo controla el vendedor."},
+{q:"¿Qué datos entran en la cuenta de la meta?",o:["Solo el valor de la meta","Ticket promedio y tasas de conversión reales de Datapar","Solo la opinión del vendedor","Números de otras empresas"],a:1,e:"Usa el ticket promedio y las tasas reales. Una cuenta hecha con números inventados no funciona."},
+{q:"En el role-play del módulo 4, ¿cuál es el papel del gerente?",o:["Cerrar la venta en lugar del vendedor","Buscar fallas en la cuenta, sin humillar","Elegir al cliente","Dar la nota final de la comisión"],a:1,e:"El gerente cuestiona los números (¿Cuántas reuniones? ¿De dónde vienen?) para que el plan sea sólido."}]}
+];
+let S={mod:0,ans:MODS.map(()=>({}))};
+const $=id=>document.getElementById(id);
+function score(m){let c=0;MODS[m].qs.forEach((q,i)=>{if(S.ans[m][i]===q.a)c++});return c}
+function done(m){return Object.keys(S.ans[m]).length===MODS[m].qs.length}
+function save(){window.claude?.hot?.snapshot(()=>S)}
+function render(){
+ const tabs=$("tabs");tabs.innerHTML="";
+ MODS.forEach((m,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===S.mod);
+  b.innerHTML=m.t+(done(i)?`<small>${score(i)}/${m.qs.length}</small>`:"");
+  b.onclick=()=>{S.mod=i;location.hash=MODS[i].id;render();save()};tabs.appendChild(b)});
+ const m=MODS[S.mod],a=S.ans[S.mod],main=$("main");
+ let h=`<h2>${m.t}</h2><p class="sub">${m.sub}</p>`;
+ m.qs.forEach((q,qi)=>{
+  h+=`<div class="q"><h3><span>${qi+1}.</span>${q.q}</h3>`;
+  q.o.forEach((o,oi)=>{
+   const ans=a[qi]!==undefined;let cls="opt",tag="";
+   if(ans&&oi===q.a){cls+=" ok";tag='<span class="tag">Correta</span>'}
+   else if(ans&&oi===a[qi]){cls+=" bad";tag='<span class="tag">Tu respuesta: incorrecta</span>'}
+   h+=`<button class="${cls}" data-q="${qi}" data-o="${oi}" ${ans?"disabled":""}>${o}${tag}</button>`});
+  if(a[qi]!==undefined)h+=`<p class="exp"><b>${a[qi]===q.a?"Correcto.":"Casi."}</b> ${q.e}</p>`;
+  h+=`</div>`});
+ if(done(S.mod)){const s=score(S.mod),n=m.qs.length;
+  const msg=s===n?"¡Excelente! Módulo dominado.":s>=n-1?"¡Muy bien! Repasa solo lo que fallaste.":"Conviene repasar las diapositivas de este módulo y volver a intentarlo.";
+  h+=`<div class="res"><h3>Acertaste ${s} de ${n}</h3><p>${msg}</p><p id="rline" style="font-size:15px"></p><button id="redo">Rehacer este módulo</button> <span id="cmsg" role="status"></span></div>`}
+ const all=MODS.every((_,i)=>done(i));
+ if(all){let t=0,n=0;MODS.forEach((x,i)=>{t+=score(i);n+=x.qs.length});h+=`<p class="tot"><b>Total general: ${t} de ${n}.</b></p>`}
+ main.innerHTML=h;
+ main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[S.mod][+b.dataset.q]=+b.dataset.o;render();save()});
+ const mm=S.mod,send=async()=>{S.sent=S.sent||{};if(S.sent[mm])return;S.sent[mm]=1;$("cmsg").textContent="Enviando resultado al gestor…";
+  try{const r=await fetch("/api/sales-tech/nota",{method:"POST",headers:{"Content-Type":"application/json","x-painel":"1"},body:JSON.stringify({modulo:mm+1,acertos:score(mm),total:MODS[mm].qs.length})});
+   if(!r.ok)throw 0;$("cmsg").textContent="Resultado registrado."}catch(e){S.sent[mm]=0;$("cmsg").textContent="No se pudo registrar ahora. Avise a su gestor."}};
+ if($("cmsg"))send();
+ const r=$("redo");if(r)r.onclick=()=>{S.ans[S.mod]={};if(S.sent)delete S.sent[S.mod];render();save();scrollTo(0,0)};
+}
+function start(d){if(d&&d.ans&&d.ans.length===MODS.length)S=d;
+ const i=MODS.findIndex(m=>"#"+m.id===location.hash);if(i>=0)S.mod=i;render()}
+addEventListener("hashchange",()=>{const i=MODS.findIndex(m=>"#"+m.id===location.hash);if(i>=0){S.mod=i;render()}});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body></html>

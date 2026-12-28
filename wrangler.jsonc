@@ -1,0 +1,17 @@
+{
+  // Completa ACCESS_TEAM y ACCESS_AUD según el LEIA-ME. Ninguno es secreto.
+  "name": "sales-tech-datapar",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "vars": {
+    "ACCESS_TEAM": "",              // ej.: suequipo.cloudflareaccess.com
+    "ACCESS_AUD": "",               // "Application Audience (AUD) Tag" de Access
+    "EMAIL_DOMINIO": "datapar.com.py",
+    "GESTORES": "helio.lopes@datapar.com.py" // correos de gestores (separados por coma) que ven el panel de notas
+  },
+  // Mismo KV "NOTAS" que ya creó el panel de metas: las notas ya registradas se conservan.
+  "kv_namespaces": [{ "binding": "NOTAS", "id": "b056a157a79447f79dca2bd56ea859e2" }]
+}
